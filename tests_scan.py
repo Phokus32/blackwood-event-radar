@@ -1,5 +1,5 @@
 import unittest, json
-from scan import date_range,time_of,parse,merge,record,enrich,TODAY
+from scan import date_range,time_of,parse,merge,record,enrich,next_calendar_page,has_unparsed_more,scan,TODAY
 from datetime import timedelta
 V={"id":"demo","name":"Venue","city":"Hartford, WI","lat":43.3,"lon":-88.4,"category":"Theater","url":"https://example.org/events","adapter":"jsonld"}
 class Tests(unittest.TestCase):
@@ -49,6 +49,22 @@ class Tests(unittest.TestCase):
   d=TODAY+timedelta(days=2);v=dict(V,adapter="fpc",id="sylvee")
   raw=f'<article class="event-card tm_venues-the-sylvee"><div class="event-title"><a href="/event/test/">Concert</a></div><div class="event-date">{d.strftime("%B %d, %Y")}</div><div class="event-times">Doors: 6:00 pm | Show: 7:30 pm</div></article>'
   self.assertEqual(parse(raw.encode(),v)[0]["time"],"19:30")
+ def test_pagination_and_partial(self):
+  v=dict(V,id="bend",adapter="jsonld")
+  raw=b'<a class="tribe-events-c-nav__next" href="/events/page/2/">More Events</a>'
+  self.assertEqual(next_calendar_page(raw,v,v["url"]),"https://example.org/events/page/2/")
+  self.assertEqual(next_calendar_page(b'<link rel="next" href="https://unrelated.example/events/">',v,v["url"]),"")
+  pabst=dict(V,adapter="pabst")
+  self.assertTrue(has_unparsed_more(b'<button class="eventList__showMore">More Events</button>',pabst))
+  from unittest.mock import patch
+  d=(TODAY+timedelta(days=1)).isoformat()
+  def page(n):
+   obj={"@type":"Event","name":f"Show {n}","startDate":d,"url":f"https://example.org/show/{n}"}
+   return ('<script type="application/ld+json">'+json.dumps(obj)+'</script>'+('<a class="tribe-events-c-nav__next" href="/events/page/2/">More Events</a>' if n==1 else '')).encode()
+  with patch("scan.allowed",return_value=True),patch("scan.get",side_effect=[page(1),page(2)]):
+   _,rows,status=scan(v);self.assertEqual(len(rows),2);self.assertEqual(status["pages"],2)
+  with patch("scan.allowed",return_value=True),patch("scan.get",side_effect=[page(1),ValueError("failed")]):
+   _,rows,status=scan(v);self.assertEqual(len(rows),1);self.assertEqual(status["status"],"partial")
  def test_feed(self):
   feed=json.load(open('events.json'));ids=[e['id'] for e in feed['events']];self.assertEqual(len(ids),len(set(ids)));self.assertGreater(len(ids),100)
   for e in feed['events']:self.assertTrue(e['url'].startswith('https://'));self.assertTrue(e['date']<=e['endDate'])

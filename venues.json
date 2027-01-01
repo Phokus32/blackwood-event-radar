@@ -669,5 +669,16 @@
     "url": "https://memoriesballroom.com/entertainment/concert-series",
     "adapter": "jsonld",
     "locationPrecision": "approximate"
+  },
+  {
+    "id": "gameover",
+    "name": "Game Over Downtown",
+    "city": "West Bend, WI",
+    "lat": 43.4256,
+    "lon": -88.1849,
+    "category": "Concert",
+    "url": "https://www.theantidotewb.com/game-over",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
   }
 ]
