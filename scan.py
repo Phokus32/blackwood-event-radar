@@ -341,7 +341,27 @@ def allowed(url):
   return False
  except:return False
  return rp.can_fetch(AGENT,url)
+def next_calendar_page(raw,v,url):
+ root=html.fromstring(raw)
+ if v["adapter"]=="shank":
+  link=attr(root,'//*[contains(@class,"calendar")]/*['+classes("header")+']/a[last()]/@href')
+ elif v["adapter"]=="weill":
+  link=attr(root,'//*[@id="events-all"]//a['+classes("w-pagination-next")+']/@href')
+ else:
+  # Explicit public calendar next links observed for Tribe/WordPress calendars.
+  link=attr(root,'//a['+classes("tribe-events-c-nav__next")+' and @href]/@href')
+  if not link:link=attr(root,'//a['+classes("nextpostslink")+' and @href]/@href')
+  if not link and v["id"] in {"bend","foxcities","thrasher","barrymore","cactus","skylight","oshkosharena"}:
+   link=attr(root,'//link[@rel="next"]/@href | //a[@rel="next"]/@href')
+ nxt=public_url(link,url)
+ if not nxt:return ""
+ if urllib.parse.urlsplit(nxt).netloc.lower().removeprefix("www.")!=urllib.parse.urlsplit(v["url"]).netloc.lower().removeprefix("www."):return ""
+ return nxt
+def has_unparsed_more(raw,v):
+ root=html.fromstring(raw)
+ return bool(root.xpath('//button[contains(@class,"eventList__showMore")]')) if v["adapter"]=="pabst" else False
 def scan(v,probes=None):
+ rows=[];pages=0;partial=""
  try:
   if probes:
    p=Path(probes)/(v["id"]+".html")
@@ -350,28 +370,27 @@ def scan(v,probes=None):
   else:
    if not allowed(v["url"]):raise ValueError("Robots rules or robots endpoint unavailable")
    raw=get(v["url"])
-  rows=parse(raw,v)
-  if v["adapter"]=="shank" and not probes:
-   url=v["url"];seen={url}
-   for _ in range(5):
-    root=html.fromstring(raw);link=attr(root,'//*[contains(@class,"calendar")]/*['+classes("header")+']/a[last()]/@href')
-    nxt=public_url(link,url)
-    if not nxt or nxt in seen:break
-    if urllib.parse.urlsplit(nxt).netloc!=urllib.parse.urlsplit(v["url"]).netloc or not allowed(nxt):raise ValueError("Calendar pagination unavailable")
-    seen.add(nxt);url=nxt;raw=get(url);rows.extend(parse(raw,v))
-  if v["adapter"]=="weill" and not probes:
-   url=v["url"];seen={url}
-   for _ in range(4):
-    root=html.fromstring(raw)
-    link=attr(root,'//*[@id="events-all"]//a['+classes("w-pagination-next")+']/@href')
-    nxt=public_url(link,url)
-    if not nxt or nxt in seen:break
-    if urllib.parse.urlsplit(nxt).netloc!=urllib.parse.urlsplit(v["url"]).netloc or not allowed(nxt):raise ValueError("Calendar pagination unavailable")
-    seen.add(nxt);url=nxt;raw=get(url);rows.extend(parse(raw,v))
+  rows=parse(raw,v);pages=1;url=v["url"];seen={url}
+  limit=6 if v["adapter"]=="shank" else 10
+  while (nxt:=next_calendar_page(raw,v,url)):
+   if probes:partial="Additional calendar pages not included in probe";break
+   if pages>=limit:partial=f"Calendar has more pages after {pages} scanned";break
+   if nxt in seen:partial="Calendar next link repeated";break
+   if not allowed(nxt):partial="Further calendar pages unavailable under published access rules";break
+   seen.add(nxt);url=nxt
+   try:raw=get(url);new=parse(raw,v)
+   except Exception as e:partial="A later calendar page failed: "+clean(str(e))[:80];break
+   pages+=1
+   fresh_ids={r["id"] for r in rows}
+   rows.extend(new)
+   if not any(r["id"] not in fresh_ids for r in new) and v["adapter"]!="shank":
+    if next_calendar_page(raw,v,url):partial="A later page returned no new upcoming records; remaining coverage unknown"
+    break
+  if has_unparsed_more(raw,v):partial="Calendar has a more-events control not yet connected"
   rows=merge(rows)
   if not rows:raise ValueError("No upcoming records parsed; calendar may need a dedicated adapter")
-  return v["id"],rows,dict(status="checked",checkedAt=NOW.isoformat(),count=len(rows),message="Public event listing parsed")
- except Exception as e:return v["id"],[],dict(status="needs review",checkedAt=NOW.isoformat(),count=0,message=clean(str(e))[:150])
+  return v["id"],rows,dict(status="partial" if partial else "checked",checkedAt=NOW.isoformat(),count=len(rows),pages=pages,message=partial or f"Public calendar scanned ({pages} page{'s' if pages!=1 else ''}); completeness not guaranteed")
+ except Exception as e:return v["id"],merge(rows),dict(status="partial" if rows else "needs review",checkedAt=NOW.isoformat(),count=len(merge(rows)),pages=pages,message=clean(str(e))[:150])
 def main():
  arg=argparse.ArgumentParser();arg.add_argument("--probes");arg.add_argument("--enrich",type=int,default=0);args=arg.parse_args()
  venues=json.loads((BASE/"venues.json").read_text());feed=BASE/"events.json"
@@ -381,7 +400,8 @@ def main():
  with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
   for id,items,status in pool.map(lambda v:scan(v,args.probes),venues):
    if status["status"]!="checked" and old_by[id]:
-    items=[dict(x,stale=True) for x in old_by[id]];status["message"]+="; retained previous listings"
+    fresh_ids={x["id"] for x in items};retained=[dict(x,stale=True) for x in old_by[id] if x["id"] not in fresh_ids];items=items+retained
+    if retained:status["message"]+=f"; retained {len(retained)} previous listings"
    rows.extend(items);sources[id]=status
    print(id,len(items),status["status"],flush=True)
  combined=merge(rows);byid={v["id"]:v for v in venues};old_id={e["id"]:e for e in old["events"]}
