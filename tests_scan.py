@@ -32,6 +32,15 @@ class Tests(unittest.TestCase):
   data=f"""<div class="event-2-item"><div class="datetimeblock"><div>{date}</div><div>2 p.m.</div></div><h3>The Book of Mormon</h3><a href="/event/book">View Details</a><a href="https://example.org/tickets">Buy Tickets</a></div>"""
   r=parse(data.encode(),young)[0];self.assertEqual(r["time"],"14:00")
   enrich(r,b'<div><h4>TICKETS START AT:</h4><div>$<span>45</span></div></div>',young);self.assertEqual(r["price"],45)
+ def test_full_calendar_and_lake_country(self):
+  d=TODAY+timedelta(days=10);d2=d+timedelta(days=1)
+  rave=dict(V,adapter="rave")
+  raw=f'<article class="concert-tile"><span class="rv-home-ev-primary">Eluveitie</span><span class="rv-home-ev-longdate">{d.strftime("%B %d, %Y")} at 8pm</span><a href="/concert_details.asp?id=8453">Details</a></article>'
+  r=parse(raw.encode(),rave)[0];self.assertEqual(r["title"],"Eluveitie");self.assertEqual(r["time"],"20:00")
+  lc=dict(V,adapter="lakecountry")
+  r=record(lc,"Radium Girls",d.isoformat(),d2.isoformat(),"19:30","/upcomingshows/radium-girls")
+  raw=f'<p><strong>Performance Dates and Times:</strong><br>{d.strftime("%A, %B %d")}, 7:30pm<br>{d2.strftime("%A, %B %d")}, 2:00pm</p><a href="https://app.arts-people.com/index.php?show=348508">Purchase Tickets</a>'
+  enrich(r,raw.encode(),lc);self.assertEqual(len(r["performances"]),2);self.assertEqual(r["performances"][1]["time"],"14:00");self.assertIn("348508",r["ticket"])
  def test_feed(self):
   feed=json.load(open('events.json'));ids=[e['id'] for e in feed['events']];self.assertEqual(len(ids),len(set(ids)));self.assertGreater(len(ids),100)
   for e in feed['events']:self.assertTrue(e['url'].startswith('https://'));self.assertTrue(e['date']<=e['endDate'])

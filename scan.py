@@ -149,7 +149,7 @@ def custom(root,v):
    raw=attr(n,'.//div['+classes("date")+']/@aria-label') or first(n,"date")
    a,b=date_range(raw);title=txt(n,'.//h3['+classes("title")+']')
    yield record(v,title,a,b,url=pick_link(n,'.//h3['+classes("title")+']/a/@href'),image=img(n),ticket=pick_link(n,'.//a['+classes("tickets")+']/@href'),venue=first(n,"location") or v["name"])
- elif typ=="square":
+ elif typ in {"square","lakecountry"}:
   for n in root.xpath('//article['+classes("eventlist-event--upcoming")+']'):
    dates=n.xpath('.//time['+classes("event-date")+']/@datetime')
    if not dates:continue
@@ -215,6 +215,21 @@ def enrich(r,raw,v):
  elif v["adapter"]=="sunset":
   for el in root.xpath('//strong[contains(text(),"Adult") and contains(text(),"$")]'):
    if (p:=money(el.text_content())) is not None:r["price"]=p;r["priceCheckedAt"]=NOW.isoformat();r["priceNote"]="Adult base price; fees may apply";break
+ elif v["adapter"]=="lakecountry":
+  perf=[]
+  for el in root.xpath('//p[.//strong[contains(translate(normalize-space(.),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"performance dates and times")]]'):
+   for line in el.xpath('./br/following-sibling::text()'):
+    t=clean(line);m=re.match(r"^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+("+MONTH+r")\.?\s+(\d{1,2})",t,re.I)
+    clock=time_of(t)
+    if not m or not clock:continue
+    for yr in range(int(r["date"][:4]),int(r["endDate"][:4])+1):
+     date=mkdate(MONTHS[m[1].lower()[:3]],m[2],yr)
+     if date and r["date"]<=date<=r["endDate"]:perf.append(dict(date=date,time=clock))
+  if perf:
+   r["performances"]=sorted([dict(x) for x in {tuple(sorted(p.items())) for p in perf}],key=lambda x:(x["date"],x["time"]))
+   r["time"]=r["performances"][0]["time"]
+  link=attr(root,'//a[contains(@href,"arts-people.com/index.php?show=") and contains(translate(normalize-space(.),"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"purchase tickets")]/@href')
+  if (ticket:=public_url(link,r["url"])):r["ticket"]=ticket
  elif v["adapter"]=="weill":
   prices=[]
   for el in root.xpath('//*[contains(@class,"event-details-rich-text")]//li'):
@@ -252,15 +267,15 @@ def merge(rows):
    if old.get(key) in (None,"") and r.get(key) not in (None,""):old[key]=r[key]
   if old["ticket"]==old["url"] and r["ticket"]!=r["url"]:old["ticket"]=r["ticket"]
  return sorted(out.values(),key=lambda x:(x["date"],x["time"],x["title"]))
-def get(url):
- request=urllib.request.Request(url,headers={"User-Agent":AGENT,"Accept":"text/html,application/xhtml+xml"})
+def get(url,accept="text/html,application/xhtml+xml"):
+ request=urllib.request.Request(url,headers={"User-Agent":AGENT,"Accept":accept})
  with urllib.request.urlopen(request,timeout=15) as r:
   if r.status!=200:raise ValueError("HTTP "+str(r.status))
   return r.read(12000000)
 def allowed(url):
  # Check published robots rules; 404 means no robots file. On server errors, defer.
  u=urllib.parse.urlsplit(url);rp=urllib.robotparser.RobotFileParser()
- try:rp.parse(get(u.scheme+"://"+u.netloc+"/robots.txt").decode(errors="replace").splitlines())
+ try:rp.parse(get(u.scheme+"://"+u.netloc+"/robots.txt","text/plain,*/*;q=0.8").decode(errors="replace").splitlines())
  except urllib.error.HTTPError as e:
   if e.code in (404,410):return True
   return False
@@ -307,11 +322,12 @@ def main():
   if prev.get("url")==r["url"]:
    for k in ("image","time","price","priceMax","priceNote","priceCheckedAt"):
     if r.get(k) in (None,"") and prev.get(k) not in (None,""):r[k]=prev[k]
-   if not r["performances"] and prev.get("performances") and r["date"]==prev.get("date"):r["performances"]=prev["performances"]
+   if len(r["performances"])<len(prev.get("performances",[])) and r["date"]==prev.get("date") and r["endDate"]==prev.get("endDate"):r["performances"]=prev["performances"]
+   if r["ticket"]==r["url"] and prev.get("ticket") and prev["ticket"]!=prev["url"]:r["ticket"]=prev["ticket"]
    r["detailCheckedAt"]=prev.get("detailCheckedAt")
  # Only visit specific known venue pages for detail; never scan ticketing checkout.
  if args.enrich:
-  candidates=[r for r in combined if byid[r["sourceId"]]["adapter"] in {"schauer","rave","sunset","fireside","weill","young"} and not r.get("stale")]
+  candidates=[r for r in combined if byid[r["sourceId"]]["adapter"] in {"schauer","rave","sunset","fireside","weill","young","lakecountry"} and not r.get("stale")]
   candidates.sort(key=lambda r:(bool(r.get("detailCheckedAt")),r.get("detailCheckedAt") or "",r["date"]))
   def detail(r):
    try:
