@@ -1,5 +1,5 @@
 import unittest, json
-from scan import date_range,time_of,parse,merge,record,TODAY
+from scan import date_range,time_of,parse,merge,record,enrich,TODAY
 from datetime import timedelta
 V={"id":"demo","name":"Venue","city":"Hartford, WI","lat":43.3,"lon":-88.4,"category":"Theater","url":"https://example.org/events","adapter":"jsonld"}
 class Tests(unittest.TestCase):
@@ -21,6 +21,17 @@ class Tests(unittest.TestCase):
   self.assertIsNone(record(V,"Past show",old,url="https://example.org/show"))
   self.assertIsNone(record(V,"Closed for private event",future,url="https://example.org/show"))
   self.assertIsNone(record(V,"Invalid link",future,url="javascript:alert(1)"))
+ def test_venue_webflow(self):
+  d=TODAY+timedelta(days=7);date=d.strftime("%b %d, %Y")
+  weill=dict(V,adapter="weill")
+  data=f"""<meta charset="utf-8"><div id="events-all"><div class="event-h-card"><h2>The Book of Mormon</h2><div class="date-time-wrapper"><div>{date}</div><div>•</div><div>7pm</div></div><div class="body-copy-2">A musical</div><a href="/event/book">Details</a><a href="https://example.org/tickets">Tickets</a></div></div>"""
+  r=parse(data.encode(),weill)[0];self.assertEqual(r["date"],d.isoformat());self.assertEqual(r["time"],"19:00");self.assertEqual(r["category"],"Musical")
+  detail="""<div class="event-details-rich-text"><ul><li>Tier 1: $145 +fees</li><li>Tier 4: $75 +fees</li></ul></div>"""
+  enrich(r,detail.encode(),weill);self.assertEqual((r["price"],r["priceMax"]),(75,145))
+  young=dict(V,adapter="young")
+  data=f"""<div class="event-2-item"><div class="datetimeblock"><div>{date}</div><div>2 p.m.</div></div><h3>The Book of Mormon</h3><a href="/event/book">View Details</a><a href="https://example.org/tickets">Buy Tickets</a></div>"""
+  r=parse(data.encode(),young)[0];self.assertEqual(r["time"],"14:00")
+  enrich(r,b'<div><h4>TICKETS START AT:</h4><div>$<span>45</span></div></div>',young);self.assertEqual(r["price"],45)
  def test_feed(self):
   feed=json.load(open('events.json'));ids=[e['id'] for e in feed['events']];self.assertEqual(len(ids),len(set(ids)));self.assertGreater(len(ids),100)
   for e in feed['events']:self.assertTrue(e['url'].startswith('https://'));self.assertTrue(e['date']<=e['endDate'])

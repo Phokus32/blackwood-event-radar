@@ -12,7 +12,7 @@
   },
   {
     "id": "schauer-guest",
-    "name": "Schauer Arts Center \u2014 Guest Events",
+    "name": "Schauer Arts Center — Guest Events",
     "city": "Hartford, WI",
     "lat": 43.3178,
     "lon": -88.378,
@@ -34,7 +34,7 @@
   },
   {
     "id": "memories-comedy",
-    "name": "Memories \u2014 Chicken Comedy",
+    "name": "Memories — Chicken Comedy",
     "city": "Port Washington, WI",
     "lat": 43.3872,
     "lon": -87.8756,
@@ -144,7 +144,7 @@
   },
   {
     "id": "grand",
-    "name": "The Grand at UW\u2013Oshkosh",
+    "name": "The Grand at UW–Oshkosh",
     "city": "Oshkosh, WI",
     "lat": 44.0252,
     "lon": -88.5497,
@@ -215,8 +215,8 @@
     "lat": 43.7508,
     "lon": -87.7145,
     "category": "Theater",
-    "url": "https://www.weillcenter.com/events/",
-    "adapter": "jsonld",
+    "url": "https://www.weillcenter.com/events/event-calendar",
+    "adapter": "weill",
     "locationPrecision": "approximate"
   },
   {
@@ -430,7 +430,7 @@
   },
   {
     "id": "potawatomi",
-    "name": "Potawatomi Casino Hotel \u2014 Live Entertainment",
+    "name": "Potawatomi Casino Hotel — Live Entertainment",
     "city": "Milwaukee, WI",
     "lat": 43.0316,
     "lon": -87.9306,
@@ -492,6 +492,17 @@
     "category": "Theater",
     "url": "https://www.rhodecenter.org/",
     "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "young",
+    "name": "The Young Performing Arts Center",
+    "city": "Whitewater, WI",
+    "lat": 42.8375,
+    "lon": -88.7469,
+    "category": "Theater",
+    "url": "https://www.theyoungwhitewater.com/events",
+    "adapter": "young",
     "locationPrecision": "approximate"
   }
 ]

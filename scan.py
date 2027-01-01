@@ -25,8 +25,8 @@ def public_url(value,base):
 def img(n):return attr(n,'.//img/@data-src | .//img/@src')
 def pick_link(n,path):return attr(n,path)
 def time_of(s):
- m=re.search(r'(?<!\d)(\d{1,2}):([0-5]\d)\s*([ap])\.?m\.?(?![a-z])',s,re.I)
- if m:return f"{int(m[1])%12+(12 if m[3].lower()=='p' else 0):02}:{m[2]}"
+ m=re.search(r'(?<!\d)(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m\.?(?![a-z])',s,re.I)
+ if m:return f"{int(m[1])%12+(12 if m[3].lower()=='p' else 0):02}:{m[2] or '00'}"
  m=re.search(r'(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)',s)
  return f"{int(m[1]):02}:{m[2]}" if m else ""
 def y_for(m,season=False):
@@ -166,6 +166,27 @@ def custom(root,v):
   for n in root.xpath('//a['+classes("item")+'][.//h3][.//dt]'):
    month=txt(n,'.//dt');day=txt(n,'.//dd/text()');a,b=date_range(month+" "+day)
    yield record(v,txt(n,'.//h3'),a,b,time_of(first(n,"times")),n.get("href"),attr(n,'.//*[@data-src]/@data-src'),status=first(n,"status"),detail=n.get("id",""))
+ elif typ=="weill":
+  for n in root.xpath('//*[@id="events-all"]//*['+classes("event-h-card")+']'):
+   vals=[clean(x.text_content()) for x in n.xpath('.//*['+classes("date-time-wrapper")+']/*')]
+   raw=" ".join(vals).split("•",1);a,b=date_range(raw[0]);clock=time_of(raw[1]) if len(raw)>1 else ""
+   cat=first(n,"overline")
+   if cat=="Movie":continue
+   title=txt(n,'.//h2')
+   r=record(v,title,a,b,clock if a==b else "",pick_link(n,'.//a[normalize-space(.)="Details"]/@href'),img(n),ticket=pick_link(n,'.//a[normalize-space(.)="Tickets"]/@href'))
+   if r:
+    if re.search(r"\bmusical\b",first(n,"body-copy-2"),re.I):r["category"]="Musical"
+    elif cat=="Live Music" and r["category"]!="Comedy":r["category"]="Concert"
+    yield r
+ elif typ=="young":
+  for n in root.xpath('//div['+classes("event-2-item")+'][.//h3]'):
+   vals=[clean(x.text_content()) for x in n.xpath('.//*['+classes("datetimeblock")+']/*')]
+   if not vals:continue
+   a,b=date_range(vals[0]);title=txt(n,'.//h3')
+   r=record(v,title,a,b,time_of(vals[1]) if len(vals)>1 else "",pick_link(n,'.//a[normalize-space(.)="View Details"]/@href'),img(n),ticket=pick_link(n,'.//a[normalize-space(.)="Buy Tickets"]/@href'))
+   if r:
+    if re.search(r"\bmusical\b",first(n,"events-description-holder"),re.I):r["category"]="Musical"
+    yield r
  elif typ=="skylight":
   for n in root.xpath('//article['+classes("show-card")+']'):
    a,b=date_range(first(n,"dates"),True);yield record(v,first(n,"heading"),a,b,url=pick_link(n,'.//a['+classes("outline")+']/@href'),image=img(n),ticket=pick_link(n,'.//a[@target="_blank"]/@href'))
@@ -194,6 +215,25 @@ def enrich(r,raw,v):
  elif v["adapter"]=="sunset":
   for el in root.xpath('//strong[contains(text(),"Adult") and contains(text(),"$")]'):
    if (p:=money(el.text_content())) is not None:r["price"]=p;r["priceCheckedAt"]=NOW.isoformat();r["priceNote"]="Adult base price; fees may apply";break
+ elif v["adapter"]=="weill":
+  prices=[]
+  for el in root.xpath('//*[contains(@class,"event-details-rich-text")]//li'):
+   t=clean(el.text_content())
+   if re.match(r"^Tier\s+\d+:",t,re.I) and (p:=money(t)) is not None:prices.append(p)
+  if prices:r.update(price=min(prices),priceMax=max(prices),priceCheckedAt=NOW.isoformat(),priceNote="Published ticket tiers; fees may apply")
+  perf=[]
+  for el in root.xpath('//*[contains(@class,"event-details-rich-text")]//li'):
+   t=clean(el.text_content())
+   if not re.match(r"^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+"+MONTH+r"\.?\s+\d{1,2}\s+at\s+",t,re.I):continue
+   d,_=date_range(t);clock=time_of(t)
+   if d and clock and r["date"]<=d<=r["endDate"]:perf.append(dict(date=d,time=clock))
+  if perf:r.update(performances=sorted(perf,key=lambda x:(x["date"],x["time"])),time=sorted(perf,key=lambda x:(x["date"],x["time"]))[0]["time"])
+ elif v["adapter"]=="young":
+  for el in root.xpath('//h4'):
+   if clean(el.text_content()).lower().startswith("tickets start at"):
+    p=money(clean(el.getparent().text_content()))
+    if p is not None:r.update(price=p,priceCheckedAt=NOW.isoformat(),priceNote="Published starting price; fees may apply")
+    break
  elif v["adapter"]=="fireside":
   values=[money(x.text_content()) for x in root.xpath('//td[contains(text(),"$")]')]
   values=[x for x in values if x is not None]
@@ -236,6 +276,16 @@ def scan(v,probes=None):
    if not allowed(v["url"]):raise ValueError("Robots rules or robots endpoint unavailable")
    raw=get(v["url"])
   rows=parse(raw,v)
+  if v["adapter"]=="weill" and not probes:
+   url=v["url"];seen={url}
+   for _ in range(4):
+    root=html.fromstring(raw)
+    link=attr(root,'//*[@id="events-all"]//a['+classes("w-pagination-next")+']/@href')
+    nxt=public_url(link,url)
+    if not nxt or nxt in seen:break
+    if urllib.parse.urlsplit(nxt).netloc!=urllib.parse.urlsplit(v["url"]).netloc or not allowed(nxt):raise ValueError("Calendar pagination unavailable")
+    seen.add(nxt);url=nxt;raw=get(url);rows.extend(parse(raw,v))
+  rows=merge(rows)
   if not rows:raise ValueError("No upcoming records parsed; calendar may need a dedicated adapter")
   return v["id"],rows,dict(status="checked",checkedAt=NOW.isoformat(),count=len(rows),message="Public event listing parsed")
  except Exception as e:return v["id"],[],dict(status="needs review",checkedAt=NOW.isoformat(),count=0,message=clean(str(e))[:150])
@@ -261,7 +311,7 @@ def main():
    r["detailCheckedAt"]=prev.get("detailCheckedAt")
  # Only visit specific known venue pages for detail; never scan ticketing checkout.
  if args.enrich:
-  candidates=[r for r in combined if byid[r["sourceId"]]["adapter"] in {"schauer","rave","sunset","fireside"} and not r.get("stale")]
+  candidates=[r for r in combined if byid[r["sourceId"]]["adapter"] in {"schauer","rave","sunset","fireside","weill","young"} and not r.get("stale")]
   candidates.sort(key=lambda r:(bool(r.get("detailCheckedAt")),r.get("detailCheckedAt") or "",r["date"]))
   def detail(r):
    try:
