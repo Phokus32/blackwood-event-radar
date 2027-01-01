@@ -61,7 +61,7 @@
     "lat": 43.0389,
     "lon": -87.9447,
     "category": "Concert",
-    "url": "https://www.therave.com/MAIN.ASP",
+    "url": "https://www.therave.com/milwaukee_concerts.asp",
     "adapter": "rave",
     "locationPrecision": "approximate"
   },
@@ -503,6 +503,17 @@
     "category": "Theater",
     "url": "https://www.theyoungwhitewater.com/events",
     "adapter": "young",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "lakecountry",
+    "name": "Lake Country Playhouse & Academy",
+    "city": "Hartland, WI",
+    "lat": 43.1046,
+    "lon": -88.3434,
+    "category": "Theater",
+    "url": "https://www.lakecountryplayhousewi.org/upcomingshows",
+    "adapter": "lakecountry",
     "locationPrecision": "approximate"
   }
 ]
