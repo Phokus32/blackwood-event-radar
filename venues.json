@@ -128,7 +128,7 @@
     "lon": -88.158,
     "category": "Theater",
     "url": "https://www.wilson-center.com/2026-2027-season/",
-    "adapter": "jsonld",
+    "adapter": "wilson",
     "locationPrecision": "approximate"
   },
   {
@@ -259,8 +259,8 @@
     "lat": 43.0758,
     "lon": -89.3814,
     "category": "Concert",
-    "url": "https://majesticmadison.com/events/",
-    "adapter": "jsonld",
+    "url": "https://majesticmadison.com/calendar/",
+    "adapter": "fpc",
     "locationPrecision": "approximate"
   },
   {
@@ -270,8 +270,8 @@
     "lat": 43.082,
     "lon": -89.374,
     "category": "Concert",
-    "url": "https://www.thesylvee.com/events/",
-    "adapter": "jsonld",
+    "url": "https://thesylvee.com/calendar/",
+    "adapter": "fpc",
     "locationPrecision": "approximate"
   },
   {
@@ -293,7 +293,7 @@
     "lon": -87.8981,
     "category": "Concert",
     "url": "https://shankhall.com/schedule.php",
-    "adapter": "jsonld",
+    "adapter": "shank",
     "locationPrecision": "approximate"
   },
   {
@@ -392,7 +392,7 @@
     "lon": -87.9064,
     "category": "Theater",
     "url": "https://nextact.org/",
-    "adapter": "jsonld",
+    "adapter": "nextact",
     "locationPrecision": "approximate"
   },
   {
@@ -514,6 +514,160 @@
     "category": "Theater",
     "url": "https://www.lakecountryplayhousewi.org/upcomingshows",
     "adapter": "lakecountry",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "cedarburg",
+    "name": "Cedarburg Performing Arts Center",
+    "city": "Cedarburg, WI",
+    "lat": 43.2965,
+    "lon": -87.992,
+    "category": "Concert",
+    "url": "https://cpactickets.com/events",
+    "adapter": "cedarburg",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "spotlight",
+    "name": "Spotlight Productions Community Theatre",
+    "city": "West Bend, WI",
+    "lat": 43.4253,
+    "lon": -88.1834,
+    "category": "Theater",
+    "url": "https://wbspotlight.com/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "box",
+    "name": "The Box Theatre Company",
+    "city": "Oconomowoc, WI",
+    "lat": 43.1117,
+    "lon": -88.4993,
+    "category": "Theater",
+    "url": "https://boxtheatreco.org/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "summerstage",
+    "name": "SummerStage of Delafield",
+    "city": "Delafield, WI",
+    "lat": 43.0529,
+    "lon": -88.402,
+    "category": "Theater",
+    "url": "https://summerstageofdelafield.org/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "laughingtap",
+    "name": "The Laughing Tap",
+    "city": "Milwaukee, WI",
+    "lat": 43.0408,
+    "lon": -87.9056,
+    "category": "Comedy",
+    "url": "https://laughingtap.com/shows",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "amfam",
+    "name": "American Family Insurance Amphitheater",
+    "city": "Milwaukee, WI",
+    "lat": 43.0256,
+    "lon": -87.897,
+    "category": "Concert",
+    "url": "https://www.amfamamp.com/concerts",
+    "adapter": "festivalstage",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "bmo",
+    "name": "BMO Pavilion",
+    "city": "Milwaukee, WI",
+    "lat": 43.0284,
+    "lon": -87.8984,
+    "category": "Concert",
+    "url": "https://www.bmopavilion.com/concerts",
+    "adapter": "festivalstage",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "renaissance",
+    "name": "Renaissance Theaterworks",
+    "city": "Milwaukee, WI",
+    "lat": 43.0283,
+    "lon": -87.9078,
+    "category": "Theater",
+    "url": "https://rtwmke.org/subscribe/",
+    "adapter": "renaissance",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "orpheum",
+    "name": "Orpheum Theater",
+    "city": "Madison, WI",
+    "lat": 43.0749,
+    "lon": -89.3879,
+    "category": "Concert",
+    "url": "https://madisonorpheum.com/calendar/",
+    "adapter": "fpc",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "cooperage",
+    "name": "The Cooperage",
+    "city": "Milwaukee, WI",
+    "lat": 43.0229,
+    "lon": -87.9066,
+    "category": "Concert",
+    "url": "https://www.cooperagemke.com/upcoming-events",
+    "adapter": "square",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "comedysportz",
+    "name": "ComedySportz Milwaukee",
+    "city": "Milwaukee, WI",
+    "lat": 43.0269,
+    "lon": -87.9113,
+    "category": "Comedy",
+    "url": "https://cszmke.com/milwaukee-comedysportz-milwaukee-events",
+    "adapter": "comedysportz",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "oshkosharena",
+    "name": "Oshkosh Arena",
+    "city": "Oshkosh, WI",
+    "lat": 44.0054,
+    "lon": -88.5412,
+    "category": "Other",
+    "url": "https://oshkosharena.com/events/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "memories-murder",
+    "name": "Memories — Murder Mystery",
+    "city": "Port Washington, WI",
+    "lat": 43.3872,
+    "lon": -87.8756,
+    "category": "Dinner theater",
+    "url": "https://memoriesballroom.com/entertainment/murder-mystery",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "memories-concert",
+    "name": "Memories — Concert Series",
+    "city": "Port Washington, WI",
+    "lat": 43.3872,
+    "lon": -87.8756,
+    "category": "Concert",
+    "url": "https://memoriesballroom.com/entertainment/concert-series",
+    "adapter": "jsonld",
     "locationPrecision": "approximate"
   }
 ]
