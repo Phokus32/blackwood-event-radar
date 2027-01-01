@@ -41,6 +41,14 @@ class Tests(unittest.TestCase):
   r=record(lc,"Radium Girls",d.isoformat(),d2.isoformat(),"19:30","/upcomingshows/radium-girls")
   raw=f'<p><strong>Performance Dates and Times:</strong><br>{d.strftime("%A, %B %d")}, 7:30pm<br>{d2.strftime("%A, %B %d")}, 2:00pm</p><a href="https://app.arts-people.com/index.php?show=348508">Purchase Tickets</a>'
   enrich(r,raw.encode(),lc);self.assertEqual(len(r["performances"]),2);self.assertEqual(r["performances"][1]["time"],"14:00");self.assertIn("348508",r["ticket"])
+ def test_schauer_nested_anchor(self):
+  d=TODAY+timedelta(days=2);v=dict(V,adapter="schauer")
+  raw=f'<p><u><a href="/event_internal.php?id=3">The Rat Pack</a></u><br><em>Presented by Example</em><br>{d.strftime("%B %d, %Y")} | 7:00 pm</p><p><u><a href="/event_internal.php?id=4">M</a></u><a href="/event_internal.php?id=4">ade in America</a><br>{d.strftime("%B %d, %Y")} | 7:00 pm</p>'
+  rows=parse(raw.encode(),v);self.assertEqual([r["title"] for r in rows],["The Rat Pack","Made in America"]);self.assertEqual(rows[0]["time"],"19:00")
+ def test_fpc_doors_show(self):
+  d=TODAY+timedelta(days=2);v=dict(V,adapter="fpc",id="sylvee")
+  raw=f'<article class="event-card tm_venues-the-sylvee"><div class="event-title"><a href="/event/test/">Concert</a></div><div class="event-date">{d.strftime("%B %d, %Y")}</div><div class="event-times">Doors: 6:00 pm | Show: 7:30 pm</div></article>'
+  self.assertEqual(parse(raw.encode(),v)[0]["time"],"19:30")
  def test_feed(self):
   feed=json.load(open('events.json'));ids=[e['id'] for e in feed['events']];self.assertEqual(len(ids),len(set(ids)));self.assertGreater(len(ids),100)
   for e in feed['events']:self.assertTrue(e['url'].startswith('https://'));self.assertTrue(e['date']<=e['endDate'])

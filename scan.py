@@ -115,8 +115,8 @@ def jsonld(root,v):
 def custom(root,v):
  typ=v["adapter"]
  if typ=="schauer":
-  for n in root.xpath('//p[a[contains(@href,"event_internal")]]'):
-   a=n.xpath('./a')[0];title=clean(a.text_content());perf=[]
+  for n in root.xpath('//p[.//a[contains(@href,"event_internal")]]'):
+   links=n.xpath('.//a[contains(@href,"event_internal")]');a=links[0];title=clean(''.join(x.text_content() for x in links if x.get('href')==a.get('href')));perf=[]
    for line in n.xpath('./br/following-sibling::text()'):
     start,_=date_range(line,True)
     if not start:continue
@@ -166,6 +166,58 @@ def custom(root,v):
   for n in root.xpath('//a['+classes("item")+'][.//h3][.//dt]'):
    month=txt(n,'.//dt');day=txt(n,'.//dd/text()');a,b=date_range(month+" "+day)
    yield record(v,txt(n,'.//h3'),a,b,time_of(first(n,"times")),n.get("href"),attr(n,'.//*[@data-src]/@data-src'),status=first(n,"status"),detail=n.get("id",""))
+ elif typ=="shank":
+  for n in root.xpath('//div['+classes("event-wrap")+']/div['+classes("event")+']'):
+   link=pick_link(n,'.//a['+classes("details")+']/@href');raw=attr(n,'.//a['+classes("details")+']/@aria-label')
+   a,b=date_range(raw);title=txt(n,'./div[1]');clock=time_of(txt(n,'./div[2]'))
+   prices=[float(x) for x in re.findall(r"\$\s*(\d+(?:\.\d{1,2})?)",txt(n,'./div[3]'))]
+   yield record(v,title,a,b,clock,link,price=min(prices) if prices else None,high=max(prices) if prices else None)
+ elif typ=="comedysportz":
+  for n in root.xpath('//div['+classes("event-content")+']'):
+   title=txt(n,'.//h2');start=first(n,"atc_date_start");date=start[:10];clock=start[11:16];desc=first(n,"atc_description")
+   m=re.search(r"Tickets are (\$\s*\d+(?:\.\d{1,2})?)",desc,re.I)
+   url=pick_link(n,'.//a[contains(@href,"simpletix.com")]/@href') or v["url"]
+   yield record(v,title,date,time=clock,url=url,image=img(n),price=money(m[1]) if m else None,detail=title)
+ elif typ=="fpc":
+  for n in root.xpath('//article['+classes("event-card")+']'):
+   title=first(n,"event-title");a,b=date_range(first(n,"event-date"));raw=first(n,"event-times")
+   m=re.search(r"Show:\s*(.*)",raw,re.I);clock=time_of(m[1]) if m else ""
+   venueclass={"majestic":"tm_venues-majestic-theatre","sylvee":"tm_venues-the-sylvee","orpheum":"tm_venues-orpheum-theater"}.get(v["id"])
+   if venueclass and any(x.startswith("tm_venues-") for x in n.get("class","").split()) and venueclass not in n.get("class","").split():continue
+   r=record(v,title,a,b,clock,pick_link(n,'.//*['+classes("event-title")+']/a/@href'),img(n),ticket=pick_link(n,'.//*['+classes("event-link")+']/a/@href'),status="Postponed" if "MOVED TO" in title.upper() else "")
+   if r:
+    if "tm_classifications-comedy" in n.get("class",""):r["category"]="Comedy"
+    yield r
+ elif typ=="festivalstage":
+  for n in root.xpath('//div['+classes("eventItem")+'][.//h2[@class="eventName"]]'):
+   title=txt(n,'.//h2');raw=txt(n,'.//h3');a,b=date_range(raw);clock=time_of(raw)
+   ticket=pick_link(n,'.//a[contains(@href,"ticketmaster.com/event/")]/@href')
+   if ticket.startswith("http://www.ticketmaster.com/"):ticket="https://"+ticket[7:]
+   if ticket:yield record(v,title,a,b,clock,ticket,img(n),ticket=ticket)
+ elif typ=="cedarburg":
+  for n in root.xpath('//div['+classes("ba-blog-post")+']'):
+   vals=[clean(x.text_content()) for x in n.xpath('.//*['+classes("ba-blog-post-field-value")+']')]
+   idx=next((i for i,t in enumerate(vals) if t.startswith("Presented by:")),None)
+   if idx is None or idx+1>=len(vals):continue
+   title=vals[idx+1];raw=next((t for t in vals[idx+2:] if re.match(r"^"+MONTH+r"\s+\d{1,2}",t,re.I)),"");a,b=date_range(raw,True)
+   link=pick_link(n,'.//a[@aria-label]/@href');ticket=pick_link(n,'.//a[normalize-space(.)="TICKETS"]/@href')
+   r=record(v,title,a,b,time_of(raw),link,img(n),price=0 if "FREE" in vals else None,ticket=ticket)
+   if r:yield r
+ elif typ=="wilson":
+  for n in root.xpath('//figure['+classes("image-linked")+'][.//a[contains(@href,"/calendar/")]]'):
+   title=" ".join(clean(t) for t in n.xpath('.//*['+classes("image-title")+']//text()') if clean(t));raw=first(n,"image-subtitle");a,b=date_range(raw,True)
+   clocks=[time_of(t) for t in re.findall(r"\d{1,2}(?::\d{2})?\s*[ap]m",raw,re.I)]
+   yield record(v,title,a,b,clocks[0] if clocks else "",pick_link(n,'.//a[contains(@href,"/calendar/")]/@href'),img(n),performances=[dict(date=a,time=t) for t in clocks if t])
+ elif typ=="nextact":
+  for n in root.xpath('//div['+classes("show-card")+']'):
+   a,b=date_range(first(n,"tb-fields-and-text"),True);title=first(n,"show-card-title");style=attr(n,'.//*['+classes("show-poster")+']/@style');m=re.search(r'url\(([^)]+)\)',style)
+   image=m[1].replace("http://nextact.org/","https://nextact.org/") if m else ""
+   yield record(v,title,a,b,url=pick_link(n,'.//h2/a/@href'),image=image)
+ elif typ=="renaissance":
+  for n in root.xpath('//div['+classes("pp-infobox")+'][.//h4 and .//h3]'):
+   title=first(n,"pp-infobox-title");a,b=date_range(txt(n,'.//h3'),True)
+   link=next((x.get("href") for x in root.xpath('//a[contains(@href,"/shows/")]') if clean(x.text_content()).lower()==title.lower()),"")
+   yield record(v,title,a,b,url=link)
  elif typ=="weill":
   for n in root.xpath('//*[@id="events-all"]//*['+classes("event-h-card")+']'):
    vals=[clean(x.text_content()) for x in n.xpath('.//*['+classes("date-time-wrapper")+']/*')]
@@ -194,13 +246,21 @@ def parse(raw,v):
  root=html.fromstring(raw)
  rows=[x for x in jsonld(root,v) if x]
  rows.extend(x for x in custom(root,v) if x)
+ if v["id"]=="oshkosharena":
+  rows=[x for x in rows if not re.search(r"\b(?:Wisconsin Herd|Wisconsin Aviators|farmer.?s markets?|pet expo|basketball)\b",x["title"],re.I)]
+ if v["id"]=="oshkosharena":
+  for x in rows:
+   if "Jim Gaffigan" in x["title"]:x["category"]="Comedy"
  return rows
 def enrich(r,raw,v):
  root=html.fromstring(raw)
  if not r["image"]:
   value=attr(root,'//meta[@property="og:image"]/@content').replace(" .","." ).replace(".org /",".org/")
   r["image"]=public_url(value,r["url"])
- if v["adapter"]=="rave":
+ if v["adapter"]=="schauer":
+  link=attr(root,'//a[contains(@href,"purchase.schauercenter.org/EventAvailability")]/@href')
+  if (ticket:=public_url(link,r["url"])):r["ticket"]=ticket
+ elif v["adapter"]=="rave":
   for just in root.xpath('//script[@type="application/ld+json"]/text()'):
    try: e=json.loads(just)
    except:continue
@@ -291,6 +351,14 @@ def scan(v,probes=None):
    if not allowed(v["url"]):raise ValueError("Robots rules or robots endpoint unavailable")
    raw=get(v["url"])
   rows=parse(raw,v)
+  if v["adapter"]=="shank" and not probes:
+   url=v["url"];seen={url}
+   for _ in range(5):
+    root=html.fromstring(raw);link=attr(root,'//*[contains(@class,"calendar")]/*['+classes("header")+']/a[last()]/@href')
+    nxt=public_url(link,url)
+    if not nxt or nxt in seen:break
+    if urllib.parse.urlsplit(nxt).netloc!=urllib.parse.urlsplit(v["url"]).netloc or not allowed(nxt):raise ValueError("Calendar pagination unavailable")
+    seen.add(nxt);url=nxt;raw=get(url);rows.extend(parse(raw,v))
   if v["adapter"]=="weill" and not probes:
    url=v["url"];seen={url}
    for _ in range(4):
