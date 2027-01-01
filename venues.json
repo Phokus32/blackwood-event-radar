@@ -52,7 +52,10 @@
     "category": "Theater",
     "url": "https://sunsetplayhouse.com/theatre-season/",
     "adapter": "sunset",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Sunset Playhouse"
+    ]
   },
   {
     "id": "rave",
@@ -78,7 +81,7 @@
   },
   {
     "id": "pabst",
-    "name": "Pabst Theater Group",
+    "name": "Pabst Theater / Group Calendar",
     "city": "Milwaukee, WI",
     "lat": 43.04,
     "lon": -87.909,
@@ -118,7 +121,10 @@
     "category": "Theater",
     "url": "https://www.waukeshacivictheatre.org/box-office/upcoming-shows/",
     "adapter": "waukesha",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Waukesha Civic Theatre"
+    ]
   },
   {
     "id": "wilson",
@@ -129,7 +135,10 @@
     "category": "Theater",
     "url": "https://www.wilson-center.com/2026-2027-season/",
     "adapter": "wilson",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Wilson Center for the Performing Arts (Brookfield)"
+    ]
   },
   {
     "id": "foxcities",
@@ -140,7 +149,11 @@
     "category": "Theater",
     "url": "https://foxcitiespac.com/events-tickets/events/",
     "adapter": "foxcities",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Fox Cities Performing Arts Center",
+      "Fox Cities Performing Arts Center (Sold out)"
+    ]
   },
   {
     "id": "grand",
@@ -149,9 +162,12 @@
     "lat": 44.0252,
     "lon": -88.5497,
     "category": "Theater",
-    "url": "https://thegrandoshkosh.org/",
-    "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "url": "https://thegrandoshkosh.org/events/2026-2027-season",
+    "adapter": "grand",
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "The Grand Oshkosh"
+    ]
   },
   {
     "id": "capitol",
@@ -162,7 +178,10 @@
     "category": "Theater",
     "url": "https://cccshows.org/events/",
     "adapter": "capitol",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Capitol Civic Centre"
+    ]
   },
   {
     "id": "thelma",
@@ -172,7 +191,7 @@
     "lon": -88.4471,
     "category": "Concert",
     "url": "https://www.thelmaarts.org/general-5",
-    "adapter": "jsonld",
+    "adapter": "wixevents",
     "locationPrecision": "approximate"
   },
   {
@@ -195,7 +214,10 @@
     "category": "Musical",
     "url": "https://skylightmusictheatre.org/shows/",
     "adapter": "skylight",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Skylight Music Theatre"
+    ]
   },
   {
     "id": "improv",
@@ -239,7 +261,10 @@
     "category": "Theater",
     "url": "https://www.overture.org/events/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Overture Center for the Arts"
+    ]
   },
   {
     "id": "barrymore",
@@ -337,7 +362,7 @@
     "lon": -87.9172,
     "category": "Concert",
     "url": "https://www.fiservforum.com/events",
-    "adapter": "jsonld",
+    "adapter": "fiserv",
     "locationPrecision": "approximate"
   },
   {
@@ -393,7 +418,10 @@
     "category": "Theater",
     "url": "https://nextact.org/",
     "adapter": "nextact",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Next Act Theatre"
+    ]
   },
   {
     "id": "chamber",
@@ -404,7 +432,10 @@
     "category": "Theater",
     "url": "https://www.milwaukeechambertheatre.com/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Milwaukee Chamber Theatre"
+    ]
   },
   {
     "id": "mso",
@@ -414,7 +445,7 @@
     "lon": -87.9145,
     "category": "Concert",
     "url": "https://www.mso.org/concerts/",
-    "adapter": "jsonld",
+    "adapter": "mso",
     "locationPrecision": "approximate"
   },
   {
@@ -424,7 +455,7 @@
     "lat": 42.9101,
     "lon": -87.8637,
     "category": "Theater",
-    "url": "https://www.southmilwaukeepac.org/",
+    "url": "https://www.southmilwaukeepac.org/performing-arts-series",
     "adapter": "jsonld",
     "locationPrecision": "approximate"
   },
@@ -448,7 +479,10 @@
     "category": "Theater",
     "url": "https://www.theoac.net/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Oconomowoc High School"
+    ]
   },
   {
     "id": "bdact",
@@ -459,7 +493,10 @@
     "category": "Theater",
     "url": "https://www.bdact.org/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Beaver Dam Area Community Theatre"
+    ]
   },
   {
     "id": "plymouth",
@@ -481,7 +518,10 @@
     "category": "Theater",
     "url": "https://racinetheatre.org/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Racine Theatre Guild"
+    ]
   },
   {
     "id": "kenosha",
@@ -492,7 +532,10 @@
     "category": "Theater",
     "url": "https://www.rhodecenter.org/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Lakeside Players / Rhode Center for the Arts"
+    ]
   },
   {
     "id": "young",
@@ -503,7 +546,10 @@
     "category": "Theater",
     "url": "https://www.theyoungwhitewater.com/events",
     "adapter": "young",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "UW–Whitewater Theatre & Dance / Young Auditorium"
+    ]
   },
   {
     "id": "lakecountry",
@@ -514,7 +560,10 @@
     "category": "Theater",
     "url": "https://www.lakecountryplayhousewi.org/upcomingshows",
     "adapter": "lakecountry",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Lake Country Playhouse"
+    ]
   },
   {
     "id": "cedarburg",
@@ -536,7 +585,10 @@
     "category": "Theater",
     "url": "https://wbspotlight.com/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Spotlight Productions Community Theatre"
+    ]
   },
   {
     "id": "box",
@@ -547,7 +599,10 @@
     "category": "Theater",
     "url": "https://boxtheatreco.org/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "The Box Theatre Company"
+    ]
   },
   {
     "id": "summerstage",
@@ -558,7 +613,10 @@
     "category": "Theater",
     "url": "https://summerstageofdelafield.org/",
     "adapter": "jsonld",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "SummerStage of Delafield"
+    ]
   },
   {
     "id": "laughingtap",
@@ -602,7 +660,10 @@
     "category": "Theater",
     "url": "https://rtwmke.org/subscribe/",
     "adapter": "renaissance",
-    "locationPrecision": "approximate"
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Renaissance Theaterworks"
+    ]
   },
   {
     "id": "orpheum",
@@ -678,6 +739,1859 @@
     "lon": -88.1849,
     "category": "Concert",
     "url": "https://www.theantidotewb.com/game-over",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "wi-acacia-theatre-company",
+    "name": "Acacia Theatre Company",
+    "city": "River Hills, WI",
+    "lat": 43.1747,
+    "lon": -87.9243,
+    "category": "Theater",
+    "url": "https://www.acaciatheatre.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Acacia Theatre Company"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-academy-of-performing-arts",
+    "name": "Academy of Performing Arts",
+    "city": "Franklin, WI",
+    "lat": 42.8886,
+    "lon": -88.0384,
+    "category": "Theater",
+    "url": "https://academywi.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Academy of Performing Arts"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-arts-literature-laboratory",
+    "name": "Arts + Literature Laboratory",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/arts-literature-laboratory",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Arts + Literature Laboratory"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-attic-theatre",
+    "name": "Attic Theatre",
+    "city": "Appleton / Menasha, WI",
+    "lat": 44.215,
+    "lon": -88.441,
+    "category": "Theater",
+    "url": "https://www.attictheatreinc.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Attic Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-baraboo-theatre-guild",
+    "name": "Baraboo Theatre Guild",
+    "city": "Baraboo, WI",
+    "lat": 43.4711,
+    "lon": -89.7443,
+    "category": "Theater",
+    "url": "https://www.barabootheatreguild.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Baraboo Theatre Guild"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-bartell-theatre",
+    "name": "Bartell Theatre",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://bartelltheatre.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Bartell Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-beloit-civic-theatre",
+    "name": "Beloit Civic Theatre",
+    "city": "Beloit, WI",
+    "lat": 42.5083,
+    "lon": -89.0318,
+    "category": "Theater",
+    "url": "https://beloitcivictheatre.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Beloit Civic Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-beloit-college-theatre-dance-performing-and-applied-arts",
+    "name": "Beloit College Theatre & Dance (Performing and Applied Arts)",
+    "city": "Beloit, WI",
+    "lat": 42.5083,
+    "lon": -89.0318,
+    "category": "Theater",
+    "url": "https://www.beloit.edu/academics/performing-applied-arts/performances-tickets/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Beloit College Theatre & Dance (Performing and Applied Arts)"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-big-foot-high-school",
+    "name": "Big Foot High School",
+    "city": "Walworth, WI",
+    "lat": 42.5311,
+    "lon": -88.5987,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/big-foot-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Big Foot High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-bombshell-theatre-company",
+    "name": "Bombshell Theatre Company",
+    "city": "Brookfield, WI",
+    "lat": 43.0606,
+    "lon": -88.1065,
+    "category": "Theater",
+    "url": "https://www.bombshelltheatre.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Bombshell Theatre Company"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-brillion-high-school",
+    "name": "Brillion High School",
+    "city": "Brillion, WI",
+    "lat": 44.1772,
+    "lon": -88.0642,
+    "category": "Theater",
+    "url": "https://brilliontheatre.ludus.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Brillion High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-brookfield-academy",
+    "name": "Brookfield Academy",
+    "city": "Brookfield, WI",
+    "lat": 43.0606,
+    "lon": -88.1065,
+    "category": "Theater",
+    "url": "https://www.brookfieldacademy.org/theatre",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Brookfield Academy"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-broom-street-theater",
+    "name": "Broom Street Theater",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://bstonline.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Broom Street Theater"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-capital-city-theatre",
+    "name": "Capital City Theatre",
+    "city": "Middleton, WI",
+    "lat": 43.0972,
+    "lon": -89.5043,
+    "category": "Theater",
+    "url": "https://capitalcitytheatre.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Capital City Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-carroll-university",
+    "name": "Carroll University",
+    "city": "Waukesha, WI",
+    "lat": 43.0117,
+    "lon": -88.2315,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/carroll-university",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Carroll University"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-carthage-college-theatre",
+    "name": "Carthage College Theatre",
+    "city": "Kenosha, WI",
+    "lat": 42.5847,
+    "lon": -87.8212,
+    "category": "Theater",
+    "url": "https://www.carthage.edu/arts/experience-the-arts/theatre-dance-performances/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Carthage College Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-c-d-players",
+    "name": "C-D Players",
+    "city": "Cambridge, WI",
+    "lat": 43.0036,
+    "lon": -89.0165,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/c-d-players",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "C-D Players"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-character-kids",
+    "name": "Character Kids",
+    "city": "Franklin, WI",
+    "lat": 42.8886,
+    "lon": -88.0384,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/character-kids",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Character Kids"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-children-s-theater-of-madison",
+    "name": "Children's Theater of Madison",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://ctmtheater.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Children's Theater of Madison"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-dare-to-dream-theatre",
+    "name": "Dare to Dream Theatre",
+    "city": "Sheboygan, WI",
+    "lat": 43.7508,
+    "lon": -87.7145,
+    "category": "Theater",
+    "url": "https://www.daretodreamtheatre.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Dare to Dream Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-deforest-high-school",
+    "name": "Deforest High School",
+    "city": "DeForest, WI",
+    "lat": 43.2478,
+    "lon": -89.3437,
+    "category": "Theater",
+    "url": "https://www.deforest.k12.wi.us/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Deforest High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-delavan-darien-high-school",
+    "name": "Delavan Darien High School",
+    "city": "Delavan, WI",
+    "lat": 42.6331,
+    "lon": -88.6437,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/delavan-darien-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Delavan Darien High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-divine-savior-holy-angels-high-school",
+    "name": "Divine Savior Holy Angels High School",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/divine-savior-holy-angels-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Divine Savior Holy Angels High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-edgewood-college-theatre",
+    "name": "Edgewood College Theatre",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://www.edgewood.edu/about/events/theatre/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Edgewood College Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-falls-patio-players",
+    "name": "Falls Patio Players",
+    "city": "Menomonee Falls, WI",
+    "lat": 43.1789,
+    "lon": -88.1173,
+    "category": "Theater",
+    "url": "https://www.fallspatioplayers.com/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Falls Patio Players"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "firststage",
+    "name": "First Stage",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://www.firststage.org/",
+    "adapter": "firststage",
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "First Stage"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-fond-du-lac-community-theatre",
+    "name": "Fond du Lac Community Theatre",
+    "city": "Fond du Lac, WI",
+    "lat": 43.773,
+    "lon": -88.4471,
+    "category": "Theater",
+    "url": "https://www.fdlct.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Fond du Lac Community Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-forte-theatre-company",
+    "name": "Forte Theatre Company",
+    "city": "Franklin, WI",
+    "lat": 42.8886,
+    "lon": -88.0384,
+    "category": "Theater",
+    "url": "https://www.fortetheatrecompany.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Forte Theatre Company"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-forward-theater-company",
+    "name": "Forward Theater Company",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://forwardtheater.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Forward Theater Company"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-fox-river-community-theater",
+    "name": "Fox River Community Theater",
+    "city": "Appleton, WI",
+    "lat": 44.2619,
+    "lon": -88.4154,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/fox-river-community-theater",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Fox River Community Theater"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-franklin-high-school",
+    "name": "Franklin High School",
+    "city": "Franklin, WI",
+    "lat": 42.8886,
+    "lon": -88.0384,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/franklin-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Franklin High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-greendale-community-theatre",
+    "name": "Greendale Community Theatre",
+    "city": "Greendale, WI",
+    "lat": 42.9406,
+    "lon": -87.9959,
+    "category": "Theater",
+    "url": "https://greendalecommunitytheatre.weebly.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Greendale Community Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-greendale-high-school",
+    "name": "Greendale High School",
+    "city": "Greendale, WI",
+    "lat": 42.9406,
+    "lon": -87.9959,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/greendale-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Greendale High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-greenfield-high-school",
+    "name": "Greenfield High School",
+    "city": "Greenfield, WI",
+    "lat": 42.9614,
+    "lon": -88.0126,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/greenfield-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Greenfield High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-groundlings-theater",
+    "name": "Groundlings Theater",
+    "city": "Waunakee, WI",
+    "lat": 43.1919,
+    "lon": -89.4557,
+    "category": "Theater",
+    "url": "https://groundlingstheater.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Groundlings Theater"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "hartfordplayers",
+    "name": "Hartford Players",
+    "city": "Hartford, WI",
+    "lat": 43.3178,
+    "lon": -88.378,
+    "category": "Theater",
+    "url": "https://hartfordplayers.ltd/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Hartford Players"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-homestead-high-school",
+    "name": "Homestead High School",
+    "city": "Mequon, WI",
+    "lat": 43.215,
+    "lon": -87.9868,
+    "category": "Theater",
+    "url": "https://homesteadhstheatre.wordpress.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Homestead High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-howards-grove-high-school",
+    "name": "Howards Grove High School",
+    "city": "Howards Grove, WI",
+    "lat": 43.8333,
+    "lon": -87.8206,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/howards-grove-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Howards Grove High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-impact-theatre-company",
+    "name": "Impact Theatre Company",
+    "city": "Fond du Lac, WI",
+    "lat": 43.773,
+    "lon": -88.4471,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/impact-theatre-company",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Impact Theatre Company"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-janesville-little-theatre",
+    "name": "Janesville Little Theatre",
+    "city": "Janesville, WI",
+    "lat": 42.6828,
+    "lon": -89.0187,
+    "category": "Theater",
+    "url": "https://www.janesvillelittletheatre.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Janesville Little Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "janesville",
+    "name": "Janesville Performing Arts Center (JPAC)",
+    "city": "Janesville, WI",
+    "lat": 42.6828,
+    "lon": -89.0187,
+    "category": "Theater",
+    "url": "https://janesvillepac.org/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Janesville Performing Arts Center (JPAC)"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-john-michael-kohler-arts-center",
+    "name": "John Michael Kohler Arts Center",
+    "city": "Sheboygan, WI",
+    "lat": 43.7508,
+    "lon": -87.7145,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/john-michael-kohler-arts-center",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "John Michael Kohler Arts Center"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-kenosha-unified-school-district",
+    "name": "Kenosha Unified School District",
+    "city": "Kenosha, WI",
+    "lat": 42.5847,
+    "lon": -87.8212,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/kenosha-unified-school-district",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Kenosha Unified School District"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-kettle-moraine-high-school",
+    "name": "Kettle Moraine High School",
+    "city": "Wales, WI",
+    "lat": 43.0044,
+    "lon": -88.3765,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/kettle-moraine-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Kettle Moraine High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-kettle-moraine-lutheran-high-school",
+    "name": "Kettle Moraine Lutheran High School",
+    "city": "Jackson, WI",
+    "lat": 43.3239,
+    "lon": -88.1668,
+    "category": "Theater",
+    "url": "https://www.kmlhs.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Kettle Moraine Lutheran High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "kmplayhouse",
+    "name": "Kettle Moraine Playhouse",
+    "city": "Slinger, WI",
+    "lat": 43.3336,
+    "lon": -88.2868,
+    "category": "Theater",
+    "url": "https://kmplayhouse.com/events/theatre/",
+    "adapter": "kmplayhouse",
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "KETTLE MORAINE PLAYERS, INC."
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-kewaskum-high-school",
+    "name": "Kewaskum High School",
+    "city": "Kewaskum, WI",
+    "lat": 43.5208,
+    "lon": -88.2289,
+    "category": "Theater",
+    "url": "https://www.kewaskumschools.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Kewaskum High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-kiel-area-youth-theatre",
+    "name": "Kiel Area Youth Theatre",
+    "city": "Kiel, WI",
+    "lat": 43.9125,
+    "lon": -88.0356,
+    "category": "Theater",
+    "url": "https://kielareayouththeatre.blogspot.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Kiel Area Youth Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-lakeland-players",
+    "name": "Lakeland Players",
+    "city": "Elkhorn, WI",
+    "lat": 42.6728,
+    "lon": -88.5445,
+    "category": "Theater",
+    "url": "https://lakeland-players.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Lakeland Players"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-lhsagm",
+    "name": "LHSAGM",
+    "city": "Hartland, WI",
+    "lat": 43.1046,
+    "lon": -88.3434,
+    "category": "Theater",
+    "url": "https://www.lakecountryhs.org/arts/drama/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "LHSAGM"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-lomira-community-theatre",
+    "name": "Lomira Community Theatre",
+    "city": "Mount Calvary, WI",
+    "lat": 43.8267,
+    "lon": -88.2465,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/lomira-community-theatre",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Lomira Community Theatre"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-lotus-theatre",
+    "name": "Lotus Theatre",
+    "city": "West Allis, WI",
+    "lat": 43.0167,
+    "lon": -88.007,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/lotus-theatre",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Lotus Theatre"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-luther-preparatory-school",
+    "name": "Luther Preparatory School",
+    "city": "Watertown, WI",
+    "lat": 43.1947,
+    "lon": -88.7291,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/luther-preparatory-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Luther Preparatory School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-madison-public-theatre",
+    "name": "Madison Public Theatre",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://www.madisonpublictheatre.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Madison Public Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-madison-shakespeare-company",
+    "name": "Madison Shakespeare Company",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://madisonshakespeare.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Madison Shakespeare Company"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-madison-theatre-guild",
+    "name": "Madison Theatre Guild",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://www.madisontheatreguild.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Madison Theatre Guild"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-marquette-university-high-school",
+    "name": "Marquette University High School",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://www.muhs.edu/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Marquette University High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-marquette-university-theatre-arts",
+    "name": "Marquette University Theatre Arts",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://www.marquette.edu/communication/theatre-arts.php",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Marquette University Theatre Arts"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-mcfarland-high-school",
+    "name": "McFarland High School",
+    "city": "Mc Farland, WI",
+    "lat": 43.0125,
+    "lon": -89.2898,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/mcfarland-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "McFarland High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-mercury-players-theatre",
+    "name": "Mercury Players Theatre",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/mercury-players-theatre",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Mercury Players Theatre"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-middleton-players-theatre",
+    "name": "Middleton Players Theatre",
+    "city": "Middleton, WI",
+    "lat": 43.0972,
+    "lon": -89.5043,
+    "category": "Theater",
+    "url": "https://www.middletonplayers.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Middleton Players Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-milwaukee-lutheran-high-school",
+    "name": "Milwaukee Lutheran High School",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/milwaukee-lutheran-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Milwaukee Lutheran High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-montello-high-school",
+    "name": "Montello High School",
+    "city": "Montello, WI",
+    "lat": 43.7914,
+    "lon": -89.3296,
+    "category": "Theater",
+    "url": "https://www.montelloschools.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Montello High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-music-theatre-of-madison",
+    "name": "Music Theatre of Madison",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://www.mtmadison.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Music Theatre of Madison"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-neenah-high-school",
+    "name": "Neenah High School",
+    "city": "Neenah, WI",
+    "lat": 44.1858,
+    "lon": -88.4626,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/neenah-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Neenah High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-nicolet-high-school-theater",
+    "name": "Nicolet High School Theater",
+    "city": "Glendale, WI",
+    "lat": 43.1353,
+    "lon": -87.9345,
+    "category": "Theater",
+    "url": "https://www.nicolettheater.com",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Nicolet High School Theater"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-oak-creek-high-school",
+    "name": "Oak Creek High School",
+    "city": "Oak Creek, WI",
+    "lat": 42.8858,
+    "lon": -87.8631,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/oak-creek-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Oak Creek High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-oregon-high-school",
+    "name": "Oregon High School",
+    "city": "Oregon, WI",
+    "lat": 42.9261,
+    "lon": -89.3846,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/oregon-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Oregon High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-oshkosh-community-players",
+    "name": "Oshkosh Community Players",
+    "city": "Oshkosh, WI",
+    "lat": 44.0247,
+    "lon": -88.5426,
+    "category": "Theater",
+    "url": "https://oshkoshcommunityplayers.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Oshkosh Community Players"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-outskirts-theatre-co",
+    "name": "Outskirts Theatre Co.",
+    "city": "Waukesha, WI",
+    "lat": 43.0117,
+    "lon": -88.2315,
+    "category": "Theater",
+    "url": "https://www.outskirtstheatre.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Outskirts Theatre Co."
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-over-our-head-players",
+    "name": "Over Our Head Players",
+    "city": "Racine, WI",
+    "lat": 42.7261,
+    "lon": -87.7829,
+    "category": "Theater",
+    "url": "https://overourheadplayers.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Over Our Head Players"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-panorama-arts-collective",
+    "name": "Panorama Arts Collective",
+    "city": "Oshkosh, WI",
+    "lat": 44.0247,
+    "lon": -88.5426,
+    "category": "Theater",
+    "url": "https://www.panoramaartscollective.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Panorama Arts Collective"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-pilgrim-park-middle-school",
+    "name": "Pilgrim Park Middle School",
+    "city": "Elm Grove, WI",
+    "lat": 43.0436,
+    "lon": -88.0784,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/pilgrim-park-middle-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Pilgrim Park Middle School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-pius-xi-high-school",
+    "name": "Pius XI High School",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/pius-xi-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Pius XI High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-port-teen-theatre",
+    "name": "Port Teen Theatre",
+    "city": "Port Washington, WI",
+    "lat": 43.3872,
+    "lon": -87.8756,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/port-teen-theatre",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Port Teen Theatre"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-ripon-area-community-theatre",
+    "name": "Ripon Area Community Theatre",
+    "city": "Ripon, WI",
+    "lat": 43.845,
+    "lon": -88.8359,
+    "category": "Theater",
+    "url": "https://riponareacommunitytheatre.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Ripon Area Community Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-riverside-players",
+    "name": "Riverside Players",
+    "city": "Neenah, WI",
+    "lat": 44.1858,
+    "lon": -88.4626,
+    "category": "Theater",
+    "url": "https://neenahwi.gov/departments/parks-recreation/riverside-players/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Riverside Players"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-sheboygan-theatre-company",
+    "name": "Sheboygan Theatre Company",
+    "city": "Sheboygan, WI",
+    "lat": 43.7508,
+    "lon": -87.7145,
+    "category": "Theater",
+    "url": "https://www.stcshows.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Sheboygan Theatre Company"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-shorewood-high-school",
+    "name": "Shorewood High School",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/shorewood-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Shorewood High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-spotlight-on-kids",
+    "name": "SpotLight on Kids",
+    "city": "Janesville, WI",
+    "lat": 42.6828,
+    "lon": -89.0187,
+    "category": "Theater",
+    "url": "https://www.spotlightonkids.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "SpotLight on Kids"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-st-ambrose-academy",
+    "name": "St. Ambrose Academy",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/st-ambrose-academy",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "St. Ambrose Academy"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-st-mary-catholic-high-school",
+    "name": "St. Mary Catholic High School",
+    "city": "Fox Crossing, WI",
+    "lat": 44.2178,
+    "lon": -88.4767,
+    "category": "Theater",
+    "url": "https://www.onthestage.tickets/st-mary-catholic-schools",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "St. Mary Catholic High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-st-mary-s-spring-academy",
+    "name": "St. Mary's Spring Academy",
+    "city": "North Fond du Lac, WI",
+    "lat": 43.8114,
+    "lon": -88.4837,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/st-mary-s-spring-academy",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "St. Mary's Spring Academy"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-sun-prairie-civic-theatre",
+    "name": "Sun Prairie Civic Theatre",
+    "city": "Sun Prairie, WI",
+    "lat": 43.1836,
+    "lon": -89.2137,
+    "category": "Theater",
+    "url": "https://www.sunprairiecivictheatre.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Sun Prairie Civic Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-sun-prairie-high-school",
+    "name": "Sun Prairie High School",
+    "city": "Sun Prairie, WI",
+    "lat": 43.1836,
+    "lon": -89.2137,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/sun-prairie-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Sun Prairie High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-the-masquers",
+    "name": "The Masquers",
+    "city": "Manitowoc, WI",
+    "lat": 44.0886,
+    "lon": -87.6576,
+    "category": "Theater",
+    "url": "https://themasquers.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "The Masquers"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-the-valley-troubadours",
+    "name": "The Valley Troubadours",
+    "city": "Appleton, WI",
+    "lat": 44.2619,
+    "lon": -88.4154,
+    "category": "Theater",
+    "url": "https://valleytroubadours.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "The Valley Troubadours"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-treehouse-theater",
+    "name": "Treehouse Theater",
+    "city": "Manitowoc, WI",
+    "lat": 44.0886,
+    "lon": -87.6576,
+    "category": "Theater",
+    "url": "https://www.treehousetheater.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Treehouse Theater"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-tremper-high-school",
+    "name": "Tremper High School",
+    "city": "Kenosha, WI",
+    "lat": 42.5847,
+    "lon": -87.8212,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/tremper-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Tremper High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-union-grove-union-high-school",
+    "name": "Union Grove Union High School",
+    "city": "Union Grove, WI",
+    "lat": 42.6881,
+    "lon": -88.0515,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/union-grove-union-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Union Grove Union High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-university-of-wisconsin-madison",
+    "name": "University Of Wisconsin-Madison",
+    "city": "Madison, WI",
+    "lat": 43.0748,
+    "lon": -89.3848,
+    "category": "Theater",
+    "url": "https://theatre.wisc.edu/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "University Of Wisconsin-Madison"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-university-of-wisconsin-milwaukee",
+    "name": "University Of Wisconsin-Milwaukee",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/university-of-wisconsin-milwaukee",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "University Of Wisconsin-Milwaukee"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-uw-parkside-theatre-the-rita",
+    "name": "UW–Parkside Theatre (The Rita)",
+    "city": "Kenosha, WI",
+    "lat": 42.5847,
+    "lon": -87.8212,
+    "category": "Theater",
+    "url": "https://www.uwp.edu/therita/theatreperformances/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "UW–Parkside Theatre (The Rita)"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-verona-area-community-theater-vact",
+    "name": "Verona Area Community Theater (VACT)",
+    "city": "Verona, WI",
+    "lat": 42.9908,
+    "lon": -89.5332,
+    "category": "Theater",
+    "url": "https://www.vact.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Verona Area Community Theater (VACT)"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-vintage-theatre",
+    "name": "Vintage Theatre",
+    "city": "Menasha, WI",
+    "lat": 44.2022,
+    "lon": -88.4465,
+    "category": "Theater",
+    "url": "https://www.vintagetheatre.net/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Vintage Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-waterford-union-high-school",
+    "name": "Waterford Union High School",
+    "city": "Waterford, WI",
+    "lat": 42.7631,
+    "lon": -88.2143,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/waterford-union-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Waterford Union High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-watertown-players",
+    "name": "Watertown Players",
+    "city": "Watertown, WI",
+    "lat": 43.1947,
+    "lon": -88.7291,
+    "category": "Theater",
+    "url": "https://www.watertownplayers.org/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Watertown Players"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-waukesha-west-high-school",
+    "name": "Waukesha West High School",
+    "city": "Waukesha, WI",
+    "lat": 43.0117,
+    "lon": -88.2315,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/waukesha-west-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Waukesha West High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-waupun-area-jr-sr-high-school",
+    "name": "Waupun Area Jr/sr High School",
+    "city": "Waupun, WI",
+    "lat": 43.6333,
+    "lon": -88.729,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/waupun-area-jr-sr-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Waupun Area Jr/sr High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "wi-west-bend-children-s-theatre",
+    "name": "West Bend Children's Theatre",
+    "city": "West Bend, WI",
+    "lat": 43.4253,
+    "lon": -88.1834,
+    "category": "Theater",
+    "url": "https://wbchildrenstheatre.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "West Bend Children's Theatre"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-whitefish-bay-high-school",
+    "name": "Whitefish Bay High School",
+    "city": "Whitefish Bay, WI",
+    "lat": 43.1133,
+    "lon": -87.9008,
+    "category": "Theater",
+    "url": "https://wfbhstheater.com/",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Whitefish Bay High School"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wlc",
+    "name": "Wisconsin Lutheran College Fine Arts",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://www.wlc.edu/box-office/index.html",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate",
+    "wiTheaterNames": [
+      "Wisconsin Lutheran College Fine Arts"
+    ],
+    "sourceLabel": "Venue website"
+  },
+  {
+    "id": "wi-wisconsin-lutheran-high-school",
+    "name": "Wisconsin Lutheran High School",
+    "city": "Milwaukee, WI",
+    "lat": 43.0389,
+    "lon": -87.9065,
+    "category": "Theater",
+    "url": "https://wisconsintheater.com/theaters/wisconsin-lutheran-high-school",
+    "adapter": "witheater",
+    "locationPrecision": "city center approximate",
+    "wiTheaterNames": [
+      "Wisconsin Lutheran High School"
+    ],
+    "sourceLabel": "Community directory"
+  },
+  {
+    "id": "landmark",
+    "name": "Landmark Credit Union Live",
+    "city": "Milwaukee, WI",
+    "lat": 43.0457,
+    "lon": -87.9157,
+    "category": "Concert",
+    "url": "https://www.livenation.com/venue/KovZ917AYGS/landmark-credit-union-live-events",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "bibcomedy",
+    "name": "Bib's Comedy Hall",
+    "city": "Slinger, WI",
+    "lat": 43.3336,
+    "lon": -88.2868,
+    "category": "Comedy",
+    "url": "https://www.bc-comedy.com/tickets",
+    "adapter": "bibcomedy",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "oakcreek",
+    "name": "Oak Creek Performing Arts & Education Center",
+    "city": "Oak Creek, WI",
+    "lat": 42.8858,
+    "lon": -87.8631,
+    "category": "Theater",
+    "url": "https://www.oakcreekpaec.com/tickets",
+    "adapter": "oakcreek",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "gibson",
+    "name": "Gibson Community Music Hall",
+    "city": "Appleton, WI",
+    "lat": 44.2619,
+    "lon": -88.4154,
+    "category": "Concert",
+    "url": "https://gibsonmusichall.com/events/",
+    "adapter": "tribelegacy",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "lawrence",
+    "name": "Lawrence University Performing Arts",
+    "city": "Appleton, WI",
+    "lat": 44.2604,
+    "lon": -88.3988,
+    "category": "Concert",
+    "url": "https://www.lawrence.edu/academics/ensembles-performances/performances/",
+    "adapter": "lawrence",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "highnoon",
+    "name": "High Noon Saloon",
+    "city": "Madison, WI",
+    "lat": 43.0772,
+    "lon": -89.3744,
+    "category": "Concert",
+    "url": "https://high-noon.com/calendar/",
+    "adapter": "fpc",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "buroak",
+    "name": "The Bur Oak",
+    "city": "Madison, WI",
+    "lat": 43.0939,
+    "lon": -89.3511,
+    "category": "Concert",
+    "url": "https://theburoakmadison.com/shows",
+    "adapter": "square",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "union",
+    "name": "Wisconsin Union Theater",
+    "city": "Madison, WI",
+    "lat": 43.0764,
+    "lon": -89.3997,
+    "category": "Concert",
+    "url": "https://union.wisc.edu/visit/wisconsin-union-theater/seasonevents",
+    "adapter": "union",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "breese",
+    "name": "Breese Stevens Field",
+    "city": "Madison, WI",
+    "lat": 43.0823,
+    "lon": -89.368,
+    "category": "Concert",
+    "url": "https://www.breesestevensfield.com/upcoming-events?category=events",
+    "adapter": "square",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "madplanet",
+    "name": "Mad Planet",
+    "city": "Milwaukee, WI",
+    "lat": 43.0607,
+    "lon": -87.9056,
+    "category": "Concert",
+    "url": "https://www.mad-planet.net/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "clubgaribaldi",
+    "name": "Club Garibaldi",
+    "city": "Milwaukee, WI",
+    "lat": 43.0015,
+    "lon": -87.8861,
+    "category": "Concert",
+    "url": "https://www.clubgaribaldi.com/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "wistatefair",
+    "name": "Wisconsin State Fair Main Stage",
+    "city": "West Allis, WI",
+    "lat": 43.0205,
+    "lon": -88.0122,
+    "category": "Concert",
+    "url": "https://wistatefair.com/fair/main-stage/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "belfry",
+    "name": "The Belfry Music Theatre",
+    "city": "Delavan, WI",
+    "lat": 42.6173,
+    "lon": -88.5634,
+    "category": "Concert",
+    "url": "https://www.belfrymusictheatre.com/events/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "genevastage",
+    "name": "Geneva Stage",
+    "city": "Lake Geneva, WI",
+    "lat": 42.5917,
+    "lon": -88.4334,
+    "category": "Concert",
+    "url": "https://www.genevastage.com/",
+    "adapter": "genevastage",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "maddys",
+    "name": "Maddy's Bar & Music Lounge",
+    "city": "Waukesha, WI",
+    "lat": 43.0117,
+    "lon": -88.2315,
+    "category": "Concert",
+    "url": "https://www.maddysbarandmusiclounge.com/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "alpinevalley",
+    "name": "Alpine Valley Music Theatre",
+    "city": "East Troy, WI",
+    "lat": 42.786,
+    "lon": -88.433,
+    "category": "Concert",
+    "url": "https://www.livenation.com/venue/KovZpZAEAnnA/alpine-valley-music-theatre-events",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "xroads41",
+    "name": "XRoads41 Music Festival",
+    "city": "Oshkosh, WI",
+    "lat": 44.0247,
+    "lon": -88.5426,
+    "category": "Festival",
+    "url": "https://www.xroads41.com/lineup",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "countrythunder",
+    "name": "Country Thunder Wisconsin",
+    "city": "Twin Lakes, WI",
+    "lat": 42.5311,
+    "lon": -88.2481,
+    "category": "Festival",
+    "url": "https://www.countrythunder.com/wi-lineup",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "irishfest",
+    "name": "Milwaukee Irish Fest",
+    "city": "Milwaukee, WI",
+    "lat": 43.0284,
+    "lon": -87.8984,
+    "category": "Festival",
+    "url": "https://irishfest.com/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "summerfest",
+    "name": "Summerfest Festival Stages",
+    "city": "Milwaukee, WI",
+    "lat": 43.0284,
+    "lon": -87.8984,
+    "category": "Festival",
+    "url": "https://www.summerfest.com/lineup/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "washcofair",
+    "name": "Washington County Fair",
+    "city": "West Bend, WI",
+    "lat": 43.3548,
+    "lon": -88.2055,
+    "category": "Festival",
+    "url": "https://washcofairwi.com/schedule/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "fitzgerald",
+    "name": "The Fitzgerald",
+    "city": "Milwaukee, WI",
+    "lat": 43.045,
+    "lon": -87.907,
+    "category": "Dinner theater",
+    "url": "https://www.pabsttheatergroup.com/venues/detail/the-fitzgerald-venue",
+    "adapter": "pabst",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "dinnerdetective-mke",
+    "name": "The Dinner Detective – Milwaukee",
+    "city": "Brookfield, WI",
+    "lat": 43.031,
+    "lon": -88.114,
+    "category": "Dinner theater",
+    "url": "https://www.thedinnerdetective.com/milwaukee/murder-mystery-tickets-showtimes/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "dinnerdetective-madison",
+    "name": "The Dinner Detective – Madison",
+    "city": "Madison, WI",
+    "lat": 43.125,
+    "lon": -89.31,
+    "category": "Dinner theater",
+    "url": "https://www.thedinnerdetective.com/madison/murder-mystery-tickets-showtimes/",
+    "adapter": "jsonld",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "dancinghorses",
+    "name": "Dancing Horses Theatre",
+    "city": "Delavan, WI",
+    "lat": 42.6331,
+    "lon": -88.6437,
+    "category": "Theater",
+    "url": "https://thedancinghorses.com/product-category/shows",
+    "adapter": "dancinghorses",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "bakerhouse",
+    "name": "The Historic Baker House",
+    "city": "Lake Geneva, WI",
+    "lat": 42.5917,
+    "lon": -88.4334,
+    "category": "Dinner theater",
+    "url": "https://bakerhouse1885.com/",
+    "adapter": "bakerhouse",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "falconbowl",
+    "name": "Falcon Hall / Falcon Bowl",
+    "city": "Milwaukee, WI",
+    "lat": 43.056,
+    "lon": -87.9,
+    "category": "Concert",
+    "url": "https://www.falconbowlmke.com/events",
+    "adapter": "square",
+    "locationPrecision": "approximate"
+  },
+  {
+    "id": "anodyne",
+    "name": "Anodyne Coffee – Walker’s Point",
+    "city": "Milwaukee, WI",
+    "lat": 43.02,
+    "lon": -87.913,
+    "category": "Concert",
+    "url": "https://anodynecoffee.com/pages/concerts",
     "adapter": "jsonld",
     "locationPrecision": "approximate"
   }

@@ -4,10 +4,10 @@ on:
     - cron: '23 12 * * *'
   workflow_dispatch:
   pull_request:
-    paths: [scan.py, tests_scan.py, venues.json, app.js, index.html, app.css, .github/workflows/event-refresh.yml]
+    paths: [scan.py, community.py, tests_scan.py, venues.json, app.js, index.html, app.css, .github/workflows/event-refresh.yml]
   push:
     branches: [main]
-    paths: [scan.py, tests_scan.py, venues.json, app.js, index.html, app.css, .github/workflows/event-refresh.yml]
+    paths: [scan.py, community.py, tests_scan.py, venues.json, app.js, index.html, app.css, .github/workflows/event-refresh.yml]
 concurrency:
   group: radar-feed-${{ github.ref }}
   cancel-in-progress: false
