@@ -14,6 +14,8 @@ class Tests(unittest.TestCase):
   rows=parse(data.encode(),V)
   self.assertEqual(len(rows),1);self.assertEqual(rows[0]["price"],20);self.assertEqual(rows[0]["time"],"19:30")
   self.assertEqual(len(merge(rows+rows)),1)
+  no_offer=record(V,"No ticket link",future,url="https://example.org/individual-show");self.assertEqual(no_offer["ticket"],no_offer["url"]);self.assertEqual(no_offer["image"],"")
+  canceled=record(V,"CANCELED – Show",future,url="https://example.org/individual-show",status="Scheduled");self.assertEqual(canceled["status"],"Canceled")
  def test_filter(self):
   old=(TODAY-timedelta(days=1)).isoformat();future=(TODAY+timedelta(days=1)).isoformat()
   self.assertIsNone(record(V,"Past show",old,url="https://example.org/show"))
