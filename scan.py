@@ -16,9 +16,10 @@ def txt(n,expr):
 def attr(n,expr):return txt(n,expr)
 def first(n,cls):return txt(n,'.//*['+classes(cls)+']')
 def public_url(value,base):
+ if not clean(value):return ""
  try:
   r=urllib.parse.urljoin(base,clean(value));u=urllib.parse.urlsplit(r)
-  if u.scheme!="https" or not u.hostname or u.username or u.password:return ""
+  if u.scheme!="https" or not u.hostname or u.username or u.password or any(c.isspace() for c in u.netloc):return ""
   return urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,u.query,""))
  except:return ""
 def img(n):return attr(n,'.//img/@data-src | .//img/@src')
@@ -83,7 +84,7 @@ def record(v,title,start,end=None,time="",url="",image="",price=None,high=None,t
  # Preserve performance grouping across repeated listings. URL key is stable even if dates change.
  # For comic profile links, include listing identifier in detail if available.
  id=hashlib.sha256(("radar:"+key+(":"+detail if detail else "")).encode()).hexdigest()[:20]
- return dict(id=id,sourceId=v["id"],title=title,date=start,endDate=end,time=time or "",performances=performances or ([dict(date=start,time=time)] if time else []),venue=clean(venue or v["name"]),city=v["city"],lat=v["lat"],lon=v["lon"],category=category(title,v["category"]),image=public_url(image,v["url"]),price=price,priceMax=high,url=url,ticket=public_url(ticket,v["url"]) or url,status=clean(status) or ("Canceled" if "cancel" in title.lower() else "Listed"),checkedAt=NOW.isoformat(),dateRange=end!=start)
+ return dict(id=id,sourceId=v["id"],title=title,date=start,endDate=end,time=time or "",performances=performances or ([dict(date=start,time=time)] if time else []),venue=clean(venue or v["name"]),city=v["city"],lat=v["lat"],lon=v["lon"],category=category(title,v["category"]),image=public_url(image,v["url"]),price=price,priceMax=high,url=url,ticket=public_url(ticket,v["url"]) or url,status=("Canceled" if re.search(r"\bcancell?ed\b",title,re.I) else clean(status) or "Listed"),checkedAt=NOW.isoformat(),dateRange=end!=start)
 def walk(x):
  if isinstance(x,dict):
   yield x
