@@ -65,6 +65,15 @@ class Tests(unittest.TestCase):
    _,rows,status=scan(v);self.assertEqual(len(rows),2);self.assertEqual(status["pages"],2)
   with patch("scan.allowed",return_value=True),patch("scan.get",side_effect=[page(1),ValueError("failed")]):
    _,rows,status=scan(v);self.assertEqual(len(rows),1);self.assertEqual(status["status"],"partial")
+ def test_community_feed_crosscheck(self):
+  import community
+  d=(TODAY+timedelta(days=2)).isoformat();compact=d.replace("-","")
+  v=dict(V,wiTheaterNames=["Demo Theater"])
+  ics=("BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nCATEGORIES:Performance\r\nSUMMARY:Demo Show — Demo Theater\r\nDTSTART:"+compact+"T010000Z\r\nDTEND:"+compact+"T030000Z\r\nURL:https://wisconsintheater.com/productions/demo/demo-show\r\nDESCRIPTION:Tickets: https://example.org/ticket/#/specific\r\nLOCATION:Demo Theater, Hartford\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nCATEGORIES:Audition\r\nSUMMARY:Auditions — Demo Theater\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n").encode()
+  groups=community.load(ics,[v]);self.assertEqual(len(groups["demo"]),1)
+  r=groups["demo"][0];self.assertEqual(r["date"],(TODAY+timedelta(days=1)).isoformat());self.assertEqual(r["communitySource"],"Wisconsin Theater");self.assertTrue(r["ticket"].endswith("#/specific"))
+  official=record(v,"Demo Show",r["date"],url="https://example.org/official")
+  rows=community.apply([official],{"demo":{"status":"checked","message":"direct"}},groups,[v]);self.assertEqual(len(rows),1);self.assertEqual(rows[0]["url"],official["url"])
  def test_feed(self):
   feed=json.load(open('events.json'));ids=[e['id'] for e in feed['events']];self.assertEqual(len(ids),len(set(ids)));self.assertGreater(len(ids),100)
   for e in feed['events']:self.assertTrue(e['url'].startswith('https://'));self.assertTrue(e['date']<=e['endDate'])
